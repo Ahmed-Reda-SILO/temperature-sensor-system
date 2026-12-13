@@ -117,16 +117,16 @@ header h1{font-size:27px;letter-spacing:-.02em}.version-chip{display:inline-bloc
 <section class="page" id="page-paper">
 <article class="card">
 <small style="color:#2457b0;font-weight:700">BPEX-106994 &nbsp; / &nbsp; MANUSCRIPT RELEASE 4.0.0</small>
-<h2>Table VIII · Analytical VTC design points</h2>
+<h2>Table IX · Analytical VTC design points</h2>
 <p>Compare six fixed operating points for a 0.1 °C target. Verification checks agreement with the manuscript. The one-count test evaluates theoretical resolution separately.</p>
-<button id="repro">Reproduce Table VIII</button> <strong id="verified" aria-live="polite"></strong>
+<button id="repro">Reproduce Table IX</button> <strong id="verified" aria-live="polite"></strong>
 <div style="overflow:auto;margin:18px 0"><table style="min-width:970px;font-variant-numeric:tabular-nums">
 <thead><tr><th>Sensor</th><th>Mode</th><th>VTC<br>kS/s</th><th>Clock<br>MHz</th><th>Time<br>µs</th><th>Gain<br>ms/V</th><th>Cint<br>pF</th><th>Iref<br>nA</th><th>LSB<br>µV</th><th>ΔT<br>°C</th><th>Counts</th><th>One count</th><th>Explorer</th></tr></thead>
 <tbody id="points"></tbody></table></div>
 <p>Loading a row replaces current settings and opens its plots without optimization. Run the optimizer separately to explore alternatives.</p>
 <div id="exports" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 <h3>Methodology</h3>
-<p>Fixed windows of 45 mV (LMT70/LMT70A, −5.19 mV/°C) and 150 mV (TMP236, +19.5 mV/°C) were inferred from Table VIII. Total overhead is 1.5, 5 or 50 µs in order of decreasing rate.</p>
+<p>Fixed windows of 45 mV (LMT70/LMT70A, −5.19 mV/°C) and 150 mV (TMP236, +19.5 mV/°C) were inferred from Table IX. Total overhead is 1.5, 5 or 50 µs in order of decreasing rate.</p>
 <code class="formula">t = 1/fVTC − overhead · K = t/VWIN · IREF = CINT/K · VLSB = 1/(K fCLK) · ΔTLSB = VLSB/|S| · NACH = ΔTreq/ΔTLSB</code>
 <p>These are analytical examples. The LMT70 high-speed case falls below one count. TMP236 high-speed meets it with limited margin. Neither the count test nor table agreement establishes measured accuracy.</p>
 <p>Ahmed Reda Mohamed, <i>VTC Design Explorer</i>, v4.0.0 (2026). <a href="https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/tree/v4.0.0">Versioned source and Python verification</a></p>
@@ -1040,7 +1040,7 @@ function renderDesignReport(){
   const s4=reportStep(4,"Feasible voltage-to-time gain interval",`The lower gain bound guarantees the required timing counts for one temperature step. The upper bound ensures the complete voltage window converts before the timing budget expires.`,reportPanels(
     `K<sub>VTC,min</sub>=N<sub>REQ</sub>/(f<sub>CLK</sub>ΔV<sub>REQ</sub>)<br>K<sub>VTC,max</sub>=t<sub>CONV,max</sub>/V<sub>WIN</sub>`,
     `K<sub>VTC,min</sub>=${fmt(x.nReq,"counts",0)}/(${fmt(r.fclk/1e6,"MHz",3)}×${fmt(b.dVreq*1e3,"mV",4)})=${fmt(r.kmin*1e3,"ms/V",5)}<br>K<sub>VTC,max</sub>=${fmt(r.tconvMax*1e6,"µs",3)}/${fmt(b.vwin*1e3,"mV",4)}=${fmt(r.kmax*1e3,"ms/V",5)}<br><span class="pass-text">K<sub>min</sub> ≤ K<sub>max</sub>: feasible</span>`));
-  const s5=reportStep(5,r.fixed?"Table VIII · "+r.mode:"Recommended VTC operating point",r.fixed?"Fixed example without optimization. One-count test "+(r.counts>=1?"met.":"failed."):`The recommendation engine searches the allowed capacitance, current, conversion-rate, and clock ranges, then ranks feasible candidates using the selected optimization priority.`,reportPanels(
+  const s5=reportStep(5,r.fixed?"Table IX · "+r.mode:"Recommended VTC operating point",r.fixed?"Fixed example without optimization. One-count test "+(r.counts>=1?"met.":"failed."):`The recommendation engine searches the allowed capacitance, current, conversion-rate, and clock ranges, then ranks feasible candidates using the selected optimization priority.`,reportPanels(
     `K<sub>VTC</sub>=C<sub>INT</sub>/I<sub>REF</sub><br>t<sub>CONV,FS</sub>=K<sub>VTC</sub>V<sub>WIN</sub>`,
     `K<sub>VTC</sub>=${fmt(r.C*1e12,"pF",3)}/${fmt(r.I*1e9,"nA",4)}=${fmt(r.K*1e3,"ms/V",5)}<br>t<sub>CONV,FS</sub>=${fmt(r.K*1e3,"ms/V",5)}×${fmt(b.vwin*1e3,"mV",4)}=${fmt(r.tFull*1e6,"µs",4)}<br>f<sub>CLK</sub>=${fmt(r.fclk/1e6,"MHz",4)}, counter=${r.bits+1} bits`));
   const s6=reportStep(6,"Quantization and temperature resolution",`The counter clock converts the VTC time interval into a digital code. Input-referred voltage and temperature LSBs quantify the ideal quantization resolution.`,reportPanels(
@@ -1150,14 +1150,14 @@ function loadPaper(i){
   const [sensor,mode,sens,manualVwin,dtreq,fvtc,fclk,oh]=row;
   $("sensorPreset").value=sensor.split("/")[0];
   loadPreset();
-  // Only the total matters for Table VIII. Reserve 0.5 us for reset in auxiliary plots.
+  // Only the total matters for Table IX. Reserve 0.5 us for reset in auxiliary plots.
   const settings={sens,manualVwin,dtreq,nReq:1,nch:1,fchReq:fvtc,tmin:35,tmax:42,
     marginPct:0,tReset:.5,tGuard:oh-.5,tMux:0,tSet:0,cMin:10,cMax:100,iMin:.5,
     iMax:600,fvtcMin:1000,fvtcMax:100000,fclkMin:1000000,fclkMax:10000000,
     iLeak:10,leakPct:1,vtcErrTemp:.02,vdd:1};
   for(const [id,value] of Object.entries(settings)) $(id).value=value;
   const x=getInputs(),b=calcBase(x),r=paperPoint(row);
-  setStatus(r.counts>=1?"good":"bad","Table VIII · "+sensor+" · "+mode+
+  setStatus(r.counts>=1?"good":"bad","Table IX · "+sensor+" · "+mode+
     (r.counts>=1?" · Meets one count.":" · Below one count.")+" Fixed example. Run to optimize separately.");
   last={x,b,r,spec:updateSpec(x,b,r)};
   renderAll();
@@ -1204,7 +1204,7 @@ function reproduce(){
 $("repro").onclick=reproduce;
 reproduce();
 
-addInfoTooltips();loadProfile();loadPreset();calculate();if(location.hash==="#table-viii")activatePage("paper");
+addInfoTooltips();loadProfile();loadPreset();calculate();if(["#table-ix","#table-viii"].includes(location.hash))activatePage("paper");
 </script>
 </body>
 </html>

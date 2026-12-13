@@ -1,6 +1,6 @@
-# Reproduce Table VIII · BPEX-106994
+# Reproduce Table IX · BPEX-106994
 
-Use the v4.0.0 source archive. Open VTC_Design_Explorer_v4_0.html offline, select **Manuscript Examples**, and click **Reproduce Table VIII**. Load a row to see its plots. Running the optimizer replaces that point.
+The v4.0.0 archive calls these same cases Table VIII. The original filenames remain valid. Open VTC_Design_Explorer_v4_0.html offline, select **Manuscript Examples**, and click **Reproduce Table IX**. Load a row to see its plots. Running the optimizer replaces that point.
 
 For an independent check, run this command from the repository root with Python 3.8 or newer. No packages are required.
 

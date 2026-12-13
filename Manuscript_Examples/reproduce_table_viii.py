@@ -1,4 +1,4 @@
-"""Recompute Table VIII using decimal arithmetic. Run with Python 3.8+."""
+"""Recompute Table IX using decimal arithmetic. Run with Python 3.8+."""
 import csv
 from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
@@ -54,7 +54,7 @@ def main():
     write('Analytical_Results.csv', results)
     write('Verification_Report.csv', checks)
     passed = sum(c['Status'] == 'PASS' for c in checks)
-    print(f'{passed}/54 Table VIII checks passed')
+    print(f'{passed}/54 Table IX checks passed')
     return int(passed != 54)
 
 

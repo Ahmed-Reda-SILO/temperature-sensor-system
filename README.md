@@ -1,12 +1,14 @@
 # VTC Design Explorer v4.0
 
-**[Open VTC Design Explorer v4.0](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html)** · [Reproduce Table VIII](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html#table-viii)
+**[Open VTC Design Explorer v4.0](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html)** · [Reproduce Table IX](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html#table-ix)
 
 [How to cite](#how-to-cite) · [Fixed release v4.0.0](https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/releases/tag/v4.0.0)
 
 ## Manuscript examples
 
-Select **Manuscript Examples** and click **Reproduce Table VIII** to verify six fixed analytical designs. Each row can be loaded without optimization. The expected result is 54/54 matching fields. Five operating points meet the theoretical one-count requirement.
+The revised manuscript numbers the six analytical cases **Table IX**. The archived v4.0.0 release labels the same cases Table VIII. All parameters and results are unchanged.
+
+Select **Manuscript Examples** and click **Reproduce Table IX** to verify six fixed analytical designs. Each row can be loaded without optimization. The expected result is 54/54 matching fields. Five operating points meet the theoretical one-count requirement.
 
 [Inputs, results and Python instructions](Manuscript_Examples/) · [Change history](CHANGELOG.md) · [MIT license](LICENSE)
 
@@ -109,7 +111,7 @@ No installation is required.
 
 ## How to cite
 
-If you use VTC Design Explorer v4.0.0 in your research or reproduce the six operating points in Table VIII, please cite the fixed release.
+If you use VTC Design Explorer v4.0.0 in your research or reproduce the six operating points in Table IX, please cite the fixed release.
 
 ### IEEE style
 

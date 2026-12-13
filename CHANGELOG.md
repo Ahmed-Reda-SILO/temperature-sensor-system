@@ -1,5 +1,9 @@
 # VTC Design Explorer
 
+## Manuscript numbering update
+
+The revised manuscript places the six analytical cases in Table IX. The original filenames and link remain compatible with v4.0.0.
+
 ## 4.0.0
 
 - Added six fixed Table VIII examples, a one-count test, four CSV downloads and independent Python verification.
