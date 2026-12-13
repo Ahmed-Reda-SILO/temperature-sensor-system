@@ -1,0 +1,24 @@
+name: Publish Table VIII release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/table-viii.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 Manuscript_Examples/reproduce_table_viii.py
+          git diff --exit-code -- Manuscript_Examples
+      - name: Publish verified version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.0.0 VTC_Design_Explorer_v4_0.html Manuscript_Examples/*.csv Manuscript_Examples/reproduce_table_viii.py \
+            --target "$GITHUB_SHA" --title 'VTC Design Explorer v4.0 — Manuscript Release' \
+            --notes "Table VIII analytical examples for BPEX-106994. All 54 numeric checks passed. Source commit $GITHUB_SHA. Download the source archive for the full instructions."

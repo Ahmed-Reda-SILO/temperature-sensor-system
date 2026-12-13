@@ -1,0 +1,11 @@
+# VTC Design Explorer
+
+## 4.0.0
+
+- Added six fixed Table VIII examples, a one-count test, four CSV downloads and independent Python verification.
+- Changed the default required count to one. The optimizer still accepts custom count requirements.
+- Preserved the v1.0 and v3.0 applications.
+
+## 3.0
+
+Added design visualization, simulation, reports and publication mode.

@@ -1,4 +1,14 @@
-## 🚀 Launch Explorer
+# VTC Design Explorer v4.0
+
+**[Open VTC Design Explorer v4.0](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html)** · [Reproduce Table VIII](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html#table-viii)
+
+## Manuscript examples
+
+Select **Manuscript Examples** and click **Reproduce Table VIII** to verify six fixed analytical designs. Each row can be loaded without optimization. The expected result is 54/54 matching fields. Five operating points meet the theoretical one-count requirement.
+
+[Inputs, results and Python instructions](Manuscript_Examples/) · [Change history](CHANGELOG.md) · [MIT license](LICENSE)
+
+## Earlier versions
 
 ### ✅ Stable Version
 👉 **[Open VTC Design Explorer v1.0](https://ahmed-reda-silo.github.io/temperature-sensor-system/)**
@@ -89,7 +99,7 @@ Before implementation, verify the design using:
 
 ## ▶️ Run
 
-Open `VTC_Design_Explorer_v1_0_stable.html` directly in:
+Open `VTC_Design_Explorer_v4_0.html` directly in:
 
 **Chrome · Edge · Firefox**
 
@@ -97,18 +107,6 @@ No installation is required.
 
 ---
 
-## 📚 How to Cite
+## Citation
 
-If you use the **VTC Design Explorer** in research, publications, teaching, or technical reports, please cite:
-
-> A. R. Mohamed, “VTC Design Explorer: An Interactive Design Tool for Temperature-Sensor Voltage-to-Time Interfaces,” ver. 3.0, GitHub repository, Aug. 2026. [Online]. Available: https://github.com/Ahmed-Reda-SILO/temperature-sensor-system
-
----
-
-## 📌 Version
-
-**VTC Design Explorer — v1.0**
-
-**VTC Design Explorer — v3.0**
-
-Built for rapid sensor-to-VTC specification and design-space exploration.
+A. R. Mohamed, “VTC Design Explorer,” v4.0.0, 2026. [Manuscript release](https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/releases/tag/v4.0.0).

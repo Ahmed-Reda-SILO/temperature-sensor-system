@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this version when reproducing Table VIII."
+title: "VTC Design Explorer"
+version: "4.0.0"
+authors:
+  - family-names: Mohamed
+    given-names: Ahmed Reda
+repository-code: "https://github.com/Ahmed-Reda-SILO/temperature-sensor-system"
+license: MIT
