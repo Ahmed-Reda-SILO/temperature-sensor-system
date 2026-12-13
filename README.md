@@ -2,6 +2,8 @@
 
 **[Open VTC Design Explorer v4.0](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html)** · [Reproduce Table VIII](https://ahmed-reda-silo.github.io/temperature-sensor-system/VTC_Design_Explorer_v4_0.html#table-viii)
 
+[How to cite](#how-to-cite) · [Fixed release v4.0.0](https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/releases/tag/v4.0.0)
+
 ## Manuscript examples
 
 Select **Manuscript Examples** and click **Reproduce Table VIII** to verify six fixed analytical designs. Each row can be loaded without optimization. The expected result is 54/54 matching fields. Five operating points meet the theoretical one-count requirement.
@@ -105,8 +107,24 @@ Open `VTC_Design_Explorer_v4_0.html` directly in:
 
 No installation is required.
 
----
+## How to cite
 
-## Citation
+If you use VTC Design Explorer v4.0.0 in your research or reproduce the six operating points in Table VIII, please cite the fixed release.
 
-A. R. Mohamed, “VTC Design Explorer,” v4.0.0, 2026. [Manuscript release](https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/releases/tag/v4.0.0).
+### IEEE style
+
+> A. R. Mohamed, “VTC Design Explorer,” ver. 4.0.0, GitHub, 2026. [Online]. Available: https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/releases/tag/v4.0.0
+
+### BibTeX
+
+```bibtex
+@misc{VTCExplorer2026,
+  author       = {Mohamed, Ahmed Reda},
+  title        = {{VTC Design Explorer}},
+  year         = {2026},
+  howpublished = {GitHub, version 4.0.0},
+  url          = {https://github.com/Ahmed-Reda-SILO/temperature-sensor-system/releases/tag/v4.0.0}
+}
+```
+
+Use `\cite{VTCExplorer2026}` in LaTeX. [Download citation metadata](CITATION.cff).
